@@ -1,0 +1,36 @@
+# Blueprint do Render (plano FREE, grátis).
+# Render > New > Blueprint > aponte para o repositório. O Render lê este arquivo,
+# constrói o Dockerfile e publica um serviço web em https://<nome>.onrender.com.
+#
+# Limitações do plano free (por isso os limites abaixo são baixos):
+# - ~512 MB de RAM e 0,1 CPU: um download por vez, arquivos pequenos.
+# - Disco efêmero: os arquivos somem a cada reinício/novo deploy.
+# - Dorme após 15 min sem acesso; o primeiro acesso depois disso leva ~1 min.
+services:
+  - type: web
+    name: baixa-midia
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/saude
+    autoDeploy: true
+    envVars:
+      - key: PASTA_DOWNLOADS
+        value: /tmp/downloads
+      - key: MAX_SIMULTANEOS
+        value: "1"
+      - key: MAX_FILA
+        value: "5"
+      - key: TAMANHO_MAXIMO_MB
+        value: "100"
+      - key: DURACAO_MAXIMA_SEG
+        value: "900"
+      - key: LIMPEZA_MINUTOS
+        value: "10"
+      - key: TEMPO_LIMITE_SEG
+        value: "600"
+      - key: PERMITIR_REDE_PRIVADA
+        value: "false"
+      - key: RUST_LOG
+        value: baixa_midia=info

@@ -1,0 +1,25 @@
+[package]
+name = "baixa-midia"
+version = "0.1.0"
+edition = "2021"
+description = "App web self-hosted que baixa vídeo em MP4 ou extrai áudio em MP3 usando yt-dlp + ffmpeg."
+license = "MIT"
+authors = ["Pedro Alves"]
+readme = "README.md"
+rust-version = "1.85"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "fs", "io-util", "net", "sync", "time", "signal"] }
+tokio-util = { version = "0.7", features = ["io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

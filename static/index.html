@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixa Mídia</title>
+  <meta name="description" content="Baixe vídeo em MP4 ou extraia o áudio em MP3 no seu próprio servidor.">
+  <meta name="theme-color" content="#0B0F12">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <div class="grade" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="marca" href="/" aria-label="Baixa Mídia, início">
+      <img src="/icone.svg" alt="" width="32" height="32">
+      <span>Baixa Mídia</span>
+    </a>
+    <span class="selo">self-hosted · yt-dlp + ffmpeg</span>
+  </header>
+
+  <main class="palco">
+    <section class="abertura">
+      <p class="sobrelinha">MP4 ou MP3, no seu servidor</p>
+      <h1>Cole o link.<br><span class="destaque">Leve o arquivo.</span></h1>
+      <p class="apoio">Nada de site cheio de anúncio. O download roda na sua máquina e o arquivo some sozinho depois de <strong data-limpeza>30 min</strong>.</p>
+    </section>
+
+    <form class="cartao formulario" id="formulario" novalidate>
+      <label class="rotulo" for="url">Link da mídia</label>
+      <div class="campo-url">
+        <svg class="ico-link" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://archive.org/details/..." required>
+        <button type="button" class="botao-fantasma" id="analisar">Analisar</button>
+      </div>
+
+      <div class="escolhas">
+        <fieldset class="segmento" id="formatos">
+          <legend class="rotulo">Formato</legend>
+          <label><input type="radio" name="formato" value="mp4" checked><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l5-3v10l-5-3z" fill="currentColor"/></svg>
+            Vídeo <em>MP4</em></span></label>
+          <label><input type="radio" name="formato" value="mp3"><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>
+            Áudio <em>MP3</em></span></label>
+        </fieldset>
+
+        <fieldset class="chips" id="qualidades">
+          <legend class="rotulo">Qualidade</legend>
+          <div class="lista-chips" id="lista-qualidades"></div>
+        </fieldset>
+      </div>
+
+      <article class="previa" id="previa" hidden>
+        <div class="miniatura"><img id="previa-img" alt="" referrerpolicy="no-referrer"><span class="duracao" id="previa-duracao"></span></div>
+        <div class="previa-texto">
+          <p class="previa-site" id="previa-site"></p>
+          <h2 id="previa-titulo"></h2>
+          <p class="previa-autor" id="previa-autor"></p>
+          <p class="alerta-pequeno" id="previa-alerta" hidden></p>
+        </div>
+      </article>
+
+      <p class="mensagem-erro" id="erro" role="alert" hidden></p>
+
+      <button class="botao-principal" id="baixar" type="submit">
+        <span>Baixar</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="limites" id="limites"></p>
+    </form>
+
+    <section class="cartao progresso" id="progresso" hidden aria-live="polite">
+      <div class="progresso-topo">
+        <div>
+          <p class="rotulo" id="estado-rotulo">Na fila</p>
+          <p class="estado-detalhe" id="estado-detalhe">Aguardando uma vaga…</p>
+        </div>
+        <p class="percentual"><span id="percentual">0</span><small>%</small></p>
+      </div>
+      <div class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="trilho">
+        <div class="enchimento" id="enchimento"></div>
+      </div>
+      <dl class="numeros">
+        <div><dt>Baixado</dt><dd id="n-baixado">—</dd></div>
+        <div><dt>Velocidade</dt><dd id="n-velocidade">—</dd></div>
+        <div><dt>Restante</dt><dd id="n-eta">—</dd></div>
+      </dl>
+      <div class="pronto" id="pronto" hidden>
+        <a class="botao-principal" id="salvar" href="#" download>
+          <span>Salvar arquivo</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="nome-arquivo" id="nome-arquivo"></p>
+      </div>
+      <button type="button" class="botao-fantasma novo" id="novo" hidden>Baixar outro</button>
+    </section>
+
+    <aside class="aviso" aria-labelledby="aviso-titulo">
+      <h3 id="aviso-titulo">Use com responsabilidade</h3>
+      <p>Baixe apenas conteúdo que você tem direito de baixar: material seu, em domínio público ou com licença livre (como Creative Commons). Respeite os termos de uso de cada site. O Baixa Mídia <strong>não contorna DRM</strong> nem qualquer proteção contra cópia.</p>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <span>Código aberto · licença MIT</span>
+    <span>Feito com Rust, Axum, yt-dlp e ffmpeg</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

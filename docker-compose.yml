@@ -1,0 +1,21 @@
+services:
+  baixa-midia:
+    build: .
+    image: baixa-midia:local
+    container_name: baixa-midia
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORTA: "8080"
+    ports:
+      # Só na sua máquina. Para expor na rede, troque por "8080:8080" (e leia o README).
+      - "127.0.0.1:${PORTA_HOST:-8080}:8080"
+    volumes:
+      - downloads:/dados/downloads
+    # Os downloads usam bastante memória no ffmpeg; ajuste conforme a máquina.
+    mem_limit: 1g
+
+volumes:
+  downloads:

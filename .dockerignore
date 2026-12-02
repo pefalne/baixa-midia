@@ -1,0 +1,6 @@
+target/
+downloads/
+docs/
+.env
+.git/
+*.md

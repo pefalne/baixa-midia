@@ -1,0 +1,4 @@
+/target/
+/downloads/
+.env
+.DS_Store
