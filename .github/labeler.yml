@@ -1,0 +1,9 @@
+codigo:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**', 'static/**', 'Cargo.toml', 'Cargo.lock']
+documentacao:
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'docs/**']
+automacao:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'Dockerfile', 'render.yaml', 'docker-compose.yml']
