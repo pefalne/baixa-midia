@@ -2,6 +2,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/pefalne/baixa-midia/ci.yml?branch=main&label=CI)](https://github.com/pefalne/baixa-midia/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/baixa-midia/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/baixa-midia/actions/workflows/codeql.yml)
 
+**No ar:** https://baixa-midia.onrender.com (Render free: a primeira abertura depois de um tempo parado pode levar uns 50 s).
+
 App web self-hosted para baixar vídeo em **MP4** ou extrair o áudio em **MP3** a partir de um link. Roda no seu computador ou num servidor com Docker. Por baixo usa o [yt-dlp](https://github.com/yt-dlp/yt-dlp) e o [ffmpeg](https://ffmpeg.org/); o servidor é escrito em Rust (Axum + Tokio).
 
 - Vídeo MP4 em 360p, 720p, 1080p ou na melhor qualidade disponível.
