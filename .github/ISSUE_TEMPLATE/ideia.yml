@@ -1,0 +1,14 @@
+name: Ideia
+description: Sugestão de melhoria ou recurso novo
+labels: [ideia]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você gostaria que existisse
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que isso ajuda
