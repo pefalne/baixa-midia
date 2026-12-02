@@ -1,0 +1,20 @@
+name: Erro
+description: Algo não funcionou como esperado
+labels: [erro]
+body:
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez (passo a passo, sem dados reais de ninguém)
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperava e o que aconteceu
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão (do projeto, do Rust, do yt-dlp e do sistema)
